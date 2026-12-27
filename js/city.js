@@ -239,15 +239,15 @@ window.RKCity = (function () {
     ac.position.set(-side * 0.9, bh + 0.65, 1.2);
     g.add(tank, ac);
 
-    g.position.set(side * (13.4 + bw * 0.36), 0, z);
+    g.position.set(side * (9.2 + bw * 0.42), 0, z);
     return g;
   }
 
   function createShopBuilding(side, z, shop) {
     const g = new THREE.Group();
-    const bw = 5.0;
-    const bd = 6.2;
-    const bh = 4.6;
+    const bw = 5.4;
+    const bd = 6.8;
+    const bh = 5.6;
 
     const wallMat = new THREE.MeshStandardMaterial({ color: shop.wall, roughness: 0.7 });
     const body = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), wallMat);
@@ -257,7 +257,7 @@ window.RKCity = (function () {
     g.add(body);
 
     const roof = new THREE.Mesh(
-      new THREE.BoxGeometry(bw + 0.4, 0.4, bd + 0.4),
+      new THREE.BoxGeometry(bw + 0.45, 0.45, bd + 0.45),
       new THREE.MeshStandardMaterial({ color: shop.stripeA, roughness: 0.5 })
     );
     roof.position.y = bh + 0.15;
@@ -267,37 +267,37 @@ window.RKCity = (function () {
 
     // Striped Awning
     const awning = new THREE.Mesh(
-      new THREE.BoxGeometry(1.4, 0.18, bd - 0.5),
+      new THREE.BoxGeometry(1.5, 0.2, bd - 0.5),
       new THREE.MeshStandardMaterial({ map: makeAwningTexture(shop.stripeA, shop.stripeB), roughness: 0.65 })
     );
-    awning.position.set(faceX - side * 0.65, 2.75, 0);
+    awning.position.set(faceX - side * 0.7, 3.05, 0);
     awning.rotation.z = side * 0.28;
     awning.castShadow = true;
     g.add(awning);
 
     // Glowing Signboard
     const signMat = new THREE.MeshBasicMaterial({ map: makeSignTexture(shop.name, shop.signBg, shop.signFg) });
-    const sign = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.95, 4.4), signMat);
-    sign.position.set(faceX - side * 0.12, 3.65, 0);
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.05, 4.8), signMat);
+    sign.position.set(faceX - side * 0.14, 4.15, 0);
     g.add(sign);
 
     // Display glass window + warm glowing interior
     const disp = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 1.8, 3.6),
-      new THREE.MeshStandardMaterial({ color: shop.light, emissive: shop.light, emissiveIntensity: 0.35, roughness: 0.2 })
+      new THREE.BoxGeometry(0.14, 2.0, 4.0),
+      new THREE.MeshStandardMaterial({ color: shop.light, emissive: shop.light, emissiveIntensity: 0.4, roughness: 0.2 })
     );
-    disp.position.set(faceX - side * 0.04, 1.3, 0);
+    disp.position.set(faceX - side * 0.04, 1.35, 0);
     g.add(disp);
 
-    g.position.set(side * (12.2 + bw * 0.36), 0, z);
+    g.position.set(side * (8.6 + bw * 0.42), 0, z);
     return { group: g, sign };
   }
 
   function createHouse(side, z, pal) {
     const g = new THREE.Group();
-    const bw = 4.6;
-    const bd = 5.4;
-    const bh = Math.random() < 0.5 ? 3.2 : 5.2;
+    const bw = 5.4;
+    const bd = 6.2;
+    const bh = Math.random() < 0.5 ? 4.4 : 6.8;
 
     const wall = new THREE.Mesh(
       new THREE.BoxGeometry(bw, bh, bd),
@@ -310,26 +310,26 @@ window.RKCity = (function () {
 
     // Sloping pitched roof
     const roof = new THREE.Mesh(
-      new THREE.ConeGeometry(4.1, 2.1, 4),
+      new THREE.ConeGeometry(4.6, 2.6, 4),
       new THREE.MeshStandardMaterial({ color: pal.accent, roughness: 0.65 })
     );
     roof.rotation.y = Math.PI / 4;
-    roof.position.y = bh + 1.0;
+    roof.position.y = bh + 1.25;
     roof.castShadow = true;
     g.add(roof);
 
     // Door & window
     const faceX = -side * (bw / 2 + 0.04);
     const door = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 1.6, 0.95),
+      new THREE.BoxGeometry(0.14, 1.75, 1.05),
       new THREE.MeshStandardMaterial({ color: pal.accent, roughness: 0.6 })
     );
-    door.position.set(faceX, 0.8, 0);
+    door.position.set(faceX, 0.88, 0);
     const win = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 1.0, 1.0),
-      new THREE.MeshStandardMaterial({ color: 0xb3e5fc, emissive: 0x0288d1, emissiveIntensity: 0.15 })
+      new THREE.BoxGeometry(0.14, 1.15, 1.15),
+      new THREE.MeshStandardMaterial({ color: 0xb3e5fc, emissive: 0x0288d1, emissiveIntensity: 0.2 })
     );
-    win.position.set(faceX, 1.85, 1.5);
+    win.position.set(faceX, 2.15, 1.65);
     g.add(door, win);
 
     // Small boundary fence in front
@@ -340,7 +340,7 @@ window.RKCity = (function () {
     fence.position.set(faceX - side * 1.15, 0.38, 0);
     g.add(fence);
 
-    g.position.set(side * (12.8 + bw * 0.36), 0, z);
+    g.position.set(side * (9.0 + bw * 0.42), 0, z);
     return g;
   }
 
@@ -359,14 +359,14 @@ window.RKCity = (function () {
     wallTop.position.set(side * 6.05, 0.9, 0);
     group.add(wallTop);
 
-    // Populate 4 slots along each side of the chunk
-    const slots = [-13, -4.4, 4.4, 13];
+    // Front row: 4 slots along each side of the chunk (visible right next to tracks!)
+    const slots = [-13.5, -4.5, 4.5, 13.5];
     slots.forEach((sz, idx) => {
       const r = Math.random();
       const pal = PALETTE[(Math.floor(Math.random() * PALETTE.length) + idx) % PALETTE.length];
-      if (r < 0.38) {
+      if (r < 0.42) {
         group.add(createTallBuilding(side, sz, pal));
-      } else if (r < 0.72) {
+      } else if (r < 0.76) {
         const shop = SHOPS[Math.floor(Math.random() * SHOPS.length)];
         const sObj = createShopBuilding(side, sz, shop);
         group.add(sObj.group);
@@ -376,33 +376,52 @@ window.RKCity = (function () {
       }
 
       // Natural greenery between buildings
-      if (Math.random() < 0.75) {
-        const tree = createStylizedTree(0.85 + Math.random() * 0.45);
-        tree.position.set(side * 7.6, 0, sz + 3.4);
+      if (Math.random() < 0.8) {
+        const tree = createStylizedTree(0.95 + Math.random() * 0.45);
+        tree.position.set(side * 7.2, 0, sz + 3.6);
         group.add(tree);
         animRefs.trees.push(tree);
       }
       if (Math.random() < 0.55) {
         const fb = createFlowerBed();
-        fb.position.set(side * 7.3, 0, sz - 2.6);
+        fb.position.set(side * 6.9, 0, sz - 2.6);
         group.add(fb);
       }
     });
 
+    // Back row skyline towers for rich city depth
+    for (const tz of [-10, 10]) {
+      const bPal = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      const h = 18 + Math.random() * 14;
+      const bw = 9 + Math.random() * 4;
+      const bd = 9 + Math.random() * 4;
+      const tower = new THREE.Mesh(
+        new THREE.BoxGeometry(bw, h, bd),
+        new THREE.MeshStandardMaterial({ color: bPal.wall, roughness: 0.75 })
+      );
+      tower.position.set(side * 22.5, h / 2, tz);
+      const cap = new THREE.Mesh(
+        new THREE.BoxGeometry(bw + 0.5, 0.7, bd + 0.5),
+        new THREE.MeshStandardMaterial({ color: bPal.accent, roughness: 0.55 })
+      );
+      cap.position.set(side * 22.5, h + 0.3, tz);
+      group.add(tower, cap);
+    }
+
     // Parked car or scooter along the side road
-    if (Math.random() < 0.75) {
+    if (Math.random() < 0.8) {
       const v = createVehicle();
-      v.position.set(side * 8.6, 0.2, (Math.random() - 0.5) * 18);
+      v.position.set(side * 7.9, 0.2, (Math.random() - 0.5) * 18);
       group.add(v);
     }
 
     // Street lamp with glowing globe
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 6.2, 6), matDark);
-    pole.position.set(side * 6.45, 3.1, 0);
+    pole.position.set(side * 6.35, 3.1, 0);
     const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.14), matDark);
-    arm.position.set(side * 5.85, 6.1, 0);
+    arm.position.set(side * 5.75, 6.1, 0);
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfff59d }));
-    lamp.position.set(side * 5.25, 5.9, 0);
+    lamp.position.set(side * 5.15, 5.9, 0);
     group.add(pole, arm, lamp);
   }
 
