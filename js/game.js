@@ -408,9 +408,14 @@
     }
   }
 
-  // --- Environment Chunk Builder ---
+  // --- Environment Chunk Builder (Premium Stylized Cartoon City) ---
   const chunks = [];
   const clouds = [];
+  const cityAnimRefs = { trees: [], signs: [] };
+
+  if (window.RKCity) {
+    window.RKCity.initMaterials(matBallast, matSidewalk);
+  }
 
   function createClouds() {
     const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
@@ -457,8 +462,8 @@
     }
 
     for (const side of [-1, 1]) {
-      const sw = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.5, CHUNK_LENGTH), matSidewalk);
-      sw.position.set(side * 9.0, -0.05, 0);
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.5, CHUNK_LENGTH), matSidewalk);
+      sw.position.set(side * 10.0, -0.05, 0);
       sw.receiveShadow = true;
       group.add(sw);
 
@@ -466,49 +471,9 @@
       curb.position.set(side * 5.85, -0.02, 0);
       group.add(curb);
 
-      let bz = -CHUNK_LENGTH / 2 + 4;
-      while (bz < CHUNK_LENGTH / 2 - 2) {
-        const bw = 5 + Math.random() * 3.5;
-        const bd = 7 + Math.random() * 4.5;
-        const bh = 8 + Math.random() * 18;
-        const bColor = BUILDING_COLORS[Math.floor(Math.random() * BUILDING_COLORS.length)];
-        const bMat = new THREE.MeshStandardMaterial({ color: bColor, roughness: 0.75 });
-        const bldg = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), bMat);
-        bldg.position.set(side * (12.8 + bw * 0.4), bh / 2 - 0.1, bz);
-        bldg.castShadow = true;
-        bldg.receiveShadow = true;
-        group.add(bldg);
-
-        const winMat = new THREE.MeshStandardMaterial({ color: 0xe3f2fd, roughness: 0.25, metalness: 0.4 });
-        const rows = Math.min(5, Math.floor(bh / 3.4));
-        for (let r = 0; r < rows; r++) {
-          const strip = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.1, bd * 0.74), winMat);
-          strip.position.set(side * (12.8 + bw * 0.4 - side * (bw / 2 + 0.02)), 2.5 + r * 3.1, bz);
-          group.add(strip);
-        }
-
-        if (Math.random() < 0.65) {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 2.2, 6), matSleeper);
-          trunk.position.set(side * 7.2, 1.1, bz + (Math.random() - 0.5) * 3);
-          const crown = new THREE.Mesh(
-            new THREE.DodecahedronGeometry(1.35, 0),
-            new THREE.MeshStandardMaterial({ color: 0x43a047, roughness: 0.85 })
-          );
-          crown.position.set(trunk.position.x, 2.8, trunk.position.z);
-          crown.castShadow = true;
-          group.add(trunk, crown);
-        }
-
-        bz += bd + 2.2;
+      if (window.RKCity) {
+        window.RKCity.populateChunkSide(group, side, CHUNK_LENGTH, cityAnimRefs, matDark);
       }
-
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 6.2, 6), matDark);
-      pole.position.set(side * 6.3, 3.1, 0);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.14), matDark);
-      arm.position.set(side * 5.7, 6.1, 0);
-      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.3), new THREE.MeshBasicMaterial({ color: 0xfff59d }));
-      lamp.position.set(side * 5.15, 5.95, 0);
-      group.add(pole, arm, lamp);
     }
 
     const gantryL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 7.6, 0.35), matDark);

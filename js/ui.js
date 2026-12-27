@@ -448,7 +448,9 @@ window.RKUI = (function () {
         refresh();
       };
       pageBody.querySelector('#set-qual').onclick = () => {
-        st.quality = st.quality === 'high' ? 'low' : 'high';
+        const order = ['high', 'medium', 'low'];
+        const next = order[(order.indexOf(st.quality) + 1) % order.length];
+        st.quality = next;
         window.RKGame.setGraphicsQuality(st.quality);
         window.RKStore.save();
         toast('Graphics: ' + st.quality.toUpperCase());
